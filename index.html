@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Anjali Yadav - Aspiring Surgeon</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00bfa5;
+            --secondary: #0097a7;
+            --accent: #00838f;
+            --dark: #004d40;
+            --light: #e0f7fa;
+            --white: #ffffff;
+            --text: #263238;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+            background: #f5f5f5;
+        }
+
+        /* Medical Background Animation */
+        .medical-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 50%, #80deea 100%);
+            overflow: hidden;
+        }
+
+        .heartbeat {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+        }
+
+        .heartbeat svg {
+            position: absolute;
+            width: 100%;
+            height: 200px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .dna-helix {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+        }
+
+        .medical-icon {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.08;
+            animation: float 20s infinite;
+            color: var(--primary);
+        }
+
+        .medical-icon:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .medical-icon:nth-child(2) { top: 20%; right: 15%; animation-delay: 3s; }
+        .medical-icon:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 6s; }
+        .medical-icon:nth-child(4) { bottom: 25%; right: 10%; animation-delay: 9s; }
+        .medical-icon:nth-child(5) { top: 60%; left: 5%; animation-delay: 12s; }
+        .medical-icon:nth-child(6) { top: 40%; right: 8%; animation-delay: 15s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(30px) rotate(-5deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 5%;
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0, 191, 165, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 5% 2rem;
+            position: relative;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: slideInLeft 1s ease;
+        }
+
+        .hero-content h1 .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            animation: slideInLeft 1s ease 0.2s;
+            animation-fill-mode: both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 2.5rem;
+            animation: slideInLeft 1s ease 0.4s;
+            animation-fill-mode: both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: slideInLeft 1s ease 0.6s;
+            animation-fill-mode: both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 191, 165, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 191, 165, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Image */
+        .hero-image {
+            position: relative;
+            animation: slideInRight 1s ease 0.8s;
+            animation-fill-mode: both;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 450px;
+            height: 450px;
+            margin: 0 auto;
+        }
+
+        .image-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 8px solid white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .image-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        .floating-card-1 {
+            top: 10%;
+            right: -10%;
+            animation-delay: 0s;
+        }
+
+        .floating-card-2 {
+            bottom: 15%;
+            left: -15%;
+            animation-delay: 1.5s;
+        }
+
+        .floating-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .floating-card-text h4 {
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-bottom: 0.2rem;
+        }
+
+        .floating-card-text p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        #about {
+            background: white;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-main-img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 191, 165, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* Education Section */
+        #education {
+            background: linear-gradient(135deg, rgba(224, 247, 250, 0.5), rgba(178, 235, 242, 0.5));
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .timeline-item:nth-child(even) .timeline-empty {
+            grid-column: 2;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 30px;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 0 4px rgba(0, 191, 165, 0.2);
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.03);
+        }
+
+        .timeline-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .date {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .timeline-content p {
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .certification-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* Achievements Section */
+        #achievements {
+            background: white;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .achievement-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--primary);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 191, 165, 0.05), rgba(0, 151, 167, 0.05));
+            transform: translateX(-100%);
+            transition: transform 0.4s;
+        }
+
+        .achievement-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .achievement-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .achievement-card h3 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .achievement-card p {
+            color: var(--text);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: linear-gradient(135deg, rgba(224, 247, 250, 0.5), rgba(178, 235, 242, 0.5));
+        }
+
+        .skills-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .skills-content h3 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 2rem;
+        }
+
+        .skill-item {
+            margin-bottom: 2rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .skill-percentage {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 1.5s ease;
+            position: relative;
+        }
+
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .soft-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .soft-skill-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .soft-skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .soft-skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .soft-skill-card h4 {
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        /* Languages Section */
+        #languages {
+            background: white;
+        }
+
+        .languages-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .language-card {
+            text-align: center;
+            position: relative;
+        }
+
+        .circular-progress {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .circular-progress svg {
+            transform: rotate(-90deg);
+        }
+
+        .circular-progress circle {
+            fill: none;
+            stroke-width: 10;
+        }
+
+        .circular-bg {
+            stroke: #e0e0e0;
+        }
+
+        .circular-bar {
+            stroke: url(#gradient);
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+
+        .percentage-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .language-card h3 {
+            font-size: 1.3rem;
+            color: var(--dark);
+        }
+
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, var(--dark), var(--accent));
+            color: white;
+        }
+
+        #contact .section-subtitle,
+        #contact .section-title {
+            color: white;
+        }
+
+        #contact .section-title::after {
+            background: white;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-container p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .contact-card-icon {
+            width: 70px;
+            height: 70px;
+            background: white;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #263238;
+            color: white;
+            text-align: center;
+            padding: 3rem 5%;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container,
+            .about-container,
+            .skills-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .image-wrapper {
+                width: 350px;
+                height: 350px;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .timeline-item:nth-child(even) .timeline-content {
+                grid-column: 1;
+            }
+
+            .timeline-content {
+                margin-left: 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .languages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Medical Background -->
+    <div class="medical-bg">
+        <div class="heartbeat">
+            <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+                <path d="M0,100 L100,100 L120,80 L140,120 L160,60 L180,140 L200,100 L1000,100" 
+                      stroke="var(--primary)" stroke-width="2" fill="none"/>
+            </svg>
+        </div>
+        <div class="dna-helix">
+            <div class="medical-icon">⚕️</div>
+            <div class="medical-icon">🩺</div>
+            <div class="medical-icon">💊</div>
+            <div class="medical-icon">🔬</div>
+            <div class="medical-icon">🧬</div>
+            <div class="medical-icon">❤️</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <div class="logo-icon">⚕️</div>
+            <span>Dr. Anjali Yadav</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#languages">Languages</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Hello, I'm <span class="highlight">Anjali Yadav</span></h1>
+                <div class="hero-subtitle">Aspiring Surgeon & Medical Innovator</div>
+                <p class="hero-description">
+                    A passionate and dedicated student with a vision to revolutionize healthcare through 
+                    compassionate care, cutting-edge medical knowledge, and innovative solutions. Committed 
+                    to serving humanity with empathy, discipline, and excellence in medical science.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">📧 Get in Touch</a>
+                    <a href="#about" class="btn btn-secondary">🔍 Explore More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <div class="image-circle">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300bfa5;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%230097a7;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23grad)' width='400' height='400'/%3E%3Ctext x='50%25' y='45%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='120' fill='white' font-weight='bold'%3EAY%3C/text%3E%3Ctext x='50%25' y='60%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='30' fill='white' opacity='0.9'%3EMedical Student%3C/text%3E%3C/svg%3E" alt="Anjali Yadav">
+                    </div>
+                    <div class="floating-card floating-card-1">
+                        <div class="floating-card-icon">🎓</div>
+                        <div class="floating-card-text">
+                            <h4>Class 10 CBSE</h4>
+                            <p>Science Excellence</p>
+                        </div>
+                    </div>
+                    <div class="floating-card floating-card-2">
+                        <div class="floating-card-icon">🏆</div>
+                        <div class="floating-card-text">
+                            <h4>AI Certified</h4>
+                            <p>Oracle 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-header">
+            <div class="section-subtitle">Get To Know</div>
+            <h2 class="section-title">About Me</h2>
+        </div>
+        <div class="about-container">
+            <div class="about-image">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 600'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23e0f7fa' /%3E%3Cstop offset='100%25' style='stop-color:%2380deea' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23bg)' width='500' height='600' rx='20'/%3E%3Ctext x='50%25' y='35%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='120' fill='%2300bfa5' opacity='0.3'%3E⚕️%3C/text%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='40' fill='%23004d40' font-weight='bold'%3EANJALI YADAV%3C/text%3E%3Ctext x='50%25' y='65%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%230097a7'%3EFuture Surgeon%3C/text%3E%3C/svg%3E" alt="About Anjali" class="about-main-img">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">7+</div>
+                        <div class="stat-label">Achievements</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Institutional Visits</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-content">
+                <h3>Passionate Medical Aspirant with a Vision</h3>
+                <p>
+                    I am a focused and compassionate student with a deep passion for biology, healthcare, 
+                    and medical innovation. My journey towards becoming a surgeon is driven by a genuine 
+                    desire to heal, serve, and make a meaningful difference in people's lives.
+                </p>
+                <p>
+                    With early exposure to prestigious institutions like CSIR-CDRI Lucknow and IIT (BHU) 
+                    Varanasi, I've developed a strong foundation in scientific thinking and medical research. 
+                    My dedication to excellence is reflected in my academic performance, leadership roles, 
+                    and active participation in both sports and scientific activities.
+                </p>
+                <p>
+                    I believe in combining technical knowledge with empathy and discipline to provide 
+                    holistic healthcare solutions. My goal is to contribute to medical science through 
+                    innovation, research, and compassionate patient care.
+                </p>
+                <div class="contact-info-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📅</div>
+                        <div>
+                            <strong>Date of Birth</strong><br>
+                            1st February 2010
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🏫</div>
+                        <div>
+                            <strong>School</strong><br>
+                            JNV Chandauli
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="section-header">
+            <div class="section-subtitle">My Journey</div>
+            <h2 class="section-title">Education & Certifications</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-icon">🎓</div>
+                    <h3>Jawahar Navodaya Vidyalaya</h3>
+                    <span class="date">Current - Class 10 CBSE</span>
+                    <p>
+                        Pursuing secondary education with a strong focus on Science and Biology. 
+                        Consistently achieving excellence in academic performance and actively 
+                        participating in scientific research projects and health awareness initiatives.
+                    </p>
+                </div>
+                <div class="timeline-empty"></div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-empty"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🏆</div>
+                    <h3>Oracle Cloud Infrastructure Certification</h3>
+                    <span class="date">October 2025 - October 2027</span>
+                    <p>
+                        Achieved Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate 
+                        certification, demonstrating proficiency in artificial intelligence fundamentals 
+                        and cloud computing technologies applicable to modern healthcare systems.
+                    </p>
+                    <span class="certification-badge">AI Certified Professional</span>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-icon">🔬</div>
+                    <h3>CSIR-CDRI, Lucknow</h3>
+                    <span class="date">Educational Visit</span>
+                    <p>
+                        Gained invaluable insights into biomedical research and drug development processes. 
+                        Observed cutting-edge research laboratories and interacted with leading scientists 
+                        working on innovative medical solutions.
+                    </p>
+                </div>
+                <div class="timeline-empty"></div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-empty"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🧪</div>
+                    <h3>IIT (BHU), Varanasi</h3>
+                    <span class="date">Educational Visit</span>
+                    <p>
+                        Participated in hands-on experiments and engaged with science researchers at one 
+                        of India's premier technical institutions. This experience strengthened my 
+                        understanding of scientific methodology and research processes.
+                    </p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-icon">🗺️</div>
+                    <h3>Bihar Educational Tour</h3>
+                    <span class="date">Cultural & Educational Experience</span>
+                    <p>
+                        Explored the rich culture, environment, and educational heritage of Bihar. 
+                        This experience broadened my perspective on diverse educational systems and 
+                        cultural approaches to learning.
+                    </p>
+                </div>
+                <div class="timeline-empty"></div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements">
+        <div class="section-header">
+            <div class="section-subtitle">My Accomplishments</div>
+            <h2 class="section-title">Achievements & Activities</h2>
+        </div>
+        <div class="achievements-grid">
+            <div class="achievement-card">
+                <div class="achievement-icon">🏅</div>
+                <h3>Regional Kabaddi Champion</h3>
+                <p>
+                    Represented JNV Chandauli at the regional level in Kabaddi, demonstrating exceptional 
+                    teamwork, strategic thinking, and physical discipline. This experience taught me the 
+                    importance of coordination and perseverance.
+                </p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-icon">⚡</div>
+                <h3>Kho-Kho Sports Excellence</h3>
+                <p>
+                    Active participant in Kho-Kho at both inter-house and district-level competitions. 
+                    Developed quick decision-making skills and enhanced physical fitness through 
+                    competitive sports.
+                </p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-icon">👑</div>
+                <h3>Leadership Recognition</h3>
+                <p>
+                    Awarded for outstanding leadership and discipline during school assemblies and cultural 
+                    events. Successfully led teams and organized various school programs demonstrating 
+                    organizational and management skills.
+                </p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-icon">🎯</div>
+                <h3>Scientific Institution Selection</h3>
+                <p>
+                    Selected for prestigious educational visits to national-level institutions including 
+                    CSIR-CDRI and IIT BHU, recognizing exceptional interest and outstanding performance 
+                    in science subjects.
+                </p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-icon">🔬</div>
+                <h3>Science Club Leadership</h3>
+                <p>
+                    Active member and contributor to the school's science club, leading projects on health 
+                    awareness and environmental safety. Organized workshops and awareness campaigns for 
+                    fellow students.
+                </p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-icon">📊</div>
+                <h3>Medical Exhibition Presenter</h3>
+                <p>
+                    Created and presented comprehensive models and posters on human anatomy, blood 
+                    circulation, and health awareness during school exhibitions, earning recognition 
+                    for clarity and scientific accuracy.
+                </p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-icon">🎭</div>
+                <h3>Creative Arts Recognition</h3>
+                <p>
+                    Recognized for excellence in creative writing and singing, regularly performing in 
+                    school programs and annual cultural events. This artistic expression complements 
+                    my scientific pursuits.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-header">
+            <div class="section-subtitle">My Expertise</div>
+            <h2 class="section-title">Skills & Competencies</h2>
+        </div>
+        <div class="skills-container">
+            <div class="skills-content">
+                <h3>Professional Skills</h3>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Photography & Documentation</span>
+                        <span class="skill-percentage">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Problem Solving & Critical Thinking</span>
+                        <span class="skill-percentage">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom: 2rem;">Soft Skills</h3>
+                <div class="soft-skills-grid">
+                    <div class="soft-skill-card">
+                        <div class="soft-skill-icon">🎯</div>
+                        <h4>Leadership</h4>
+                    </div>
+                    <div class="soft-skill-card">
+                        <div class="soft-skill-icon">🤝</div>
+                        <h4>Teamwork</h4>
+                    </div>
+                    <div class="soft-skill-card">
+                        <div class="soft-skill-icon">💪</div>
+                        <h4>Self Discipline</h4>
+                    </div>
+                    <div class="soft-skill-card">
+                        <div class="soft-skill-icon">❤️</div>
+                        <h4>Empathy</h4>
+                    </div>
+                    <div class="soft-skill-card">
+                        <div class="soft-skill-icon">✍️</div>
+                        <h4>Creative Writing</h4>
+                    </div>
+                    <div class="soft-skill-card">
+                        <div class="soft-skill-icon">🎯</div>
+                        <h4>Motivation</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section id="languages">
+        <div class="section-header">
+            <div class="section-subtitle">Communication</div>
+            <h2 class="section-title">Languages</h2>
+        </div>
+        <div class="languages-grid">
+            <div class="language-card">
+                <div class="circular-progress">
+                    <svg width="150" height="150">
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00bfa5" />
+                                <stop offset="100%" style="stop-color:#0097a7" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="circular-bg" cx="75" cy="75" r="65"></circle>
+                        <circle class="circular-bar" cx="75" cy="75" r="65" 
+                                stroke-dasharray="408" stroke-dashoffset="102"></circle>
+                    </svg>
+                    <div class="percentage-text">75%</div>
+                </div>
+                <h3>English</h3>
+            </div>
+
+            <div class="language-card">
+                <div class="circular-progress">
+                    <svg width="150" height="150">
+                        <circle class="circular-bg" cx="75" cy="75" r="65"></circle>
+                        <circle class="circular-bar" cx="75" cy="75" r="65" 
+                                stroke-dasharray="408" stroke-dashoffset="20"></circle>
+                    </svg>
+                    <div class="percentage-text">95%</div>
+                </div>
+                <h3>Hindi</h3>
+            </div>
+
+            <div class="language-card">
+                <div class="circular-progress">
+                    <svg width="150" height="150">
+                        <circle class="circular-bg" cx="75" cy="75" r="65"></circle>
+                        <circle class="circular-bar" cx="75" cy="75" r="65" 
+                                stroke-dasharray="408" stroke-dashoffset="143"></circle>
+                    </svg>
+                    <div class="percentage-text">65%</div>
+                </div>
+                <h3>Assamese</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header">
+            <div class="section-subtitle">Let's Connect</div>
+            <h2 class="section-title">Contact Me</h2>
+        </div>
+        <div class="contact-container">
+            <p>
+                I'm always open to discussing medical innovations, research opportunities, 
+                or simply having a meaningful conversation about healthcare and science.
+            </p>
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="contact-card-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>anjaliyadav6379@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">📱</div>
+                    <h3>Phone</h3>
+                    <p>+91 9696158613</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">📍</div>
+                    <h3>Location</h3>
+                    <p>Chandauli, India</p>
+                </div>
+            </div>
+            <div style="margin-top: 3rem;">
+                <a href="mailto:anjaliyadav6379@gmail.com" class="btn btn-primary" style="background: white; color: var(--primary);">
+                    Send Message ✉️
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Anjali Yadav. All Rights Reserved.</p>
+        <p>Aspiring Surgeon | Medical Innovator | Future Healthcare Leader</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">
+            "Dedicated to healing, committed to excellence, driven by compassion"
+        </p>
+    </footer>
+
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Skill Bars Animation
+        const observeSkills = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBars = entry.target.querySelectorAll('.skill-progress');
+                    progressBars.forEach(bar => {
+                        const width = bar.style.width;
+                        bar.style.width = '0';
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 200);
+                    });
+                    observeSkills.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const skillsSection = document.querySelector('#skills');
+        if (skillsSection) {
+            observeSkills.observe(skillsSection);
+        }
+
+        // Circular Progress Animation
+        const observeLanguages = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const circles = entry.target.querySelectorAll('.circular-bar');
+                    circles.forEach(circle => {
+                        const offset = circle.getAttribute('stroke-dashoffset');
+                        circle.style.strokeDashoffset = '408';
+                        setTimeout(() => {
+                            circle.style.strokeDashoffset = offset;
+                        }, 200);
+                    });
+                    observeLanguages.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const languagesSection = document.querySelector('#languages');
+        if (languagesSection) {
+            observeLanguages.observe(languagesSection);
+        }
+
+        // Scroll Reveal Animation
+        const observeElements = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.achievement-card, .timeline-content, .stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observeElements.observe(el);
+        });
+    </script>
+</body>
+</html>
+                    <div class="skill-header">
+                        <span class="skill-name">Biology & Medical Science</span>
+                        <span class="skill-percentage">95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Scientific Research & Analysis</span>
+                        <span class="skill-percentage">88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 88%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Health Awareness & Education</span>
+                        <span class="skill-percentage">92%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 92%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
